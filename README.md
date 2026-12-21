@@ -1,12 +1,10 @@
 # 满秩分解算法与程序实现 (Full-Rank Decomposition in C++)
 
-语言：C++
-
 ## 项目简介
 
 本项目使用 C++ 实现矩阵的**满秩分解（Full-Rank Decomposition）**：
 
-对于 \(m \times n\) 的矩阵 \(A\)（秩为 \(r\)），寻找列满秩矩阵 \(L \in \mathbb{R}^{m \times r}\) 和行满秩矩阵 \(R \in \mathbb{R}^{r \times n}\)，使得：
+对于 m * n 的矩阵 A（秩为 r），寻找列满秩矩阵 L (m * r) 和行满秩矩阵 R (r * n)，使得：
 
 \[
 A = LR
