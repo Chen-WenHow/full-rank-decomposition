@@ -4,7 +4,7 @@
 
 本项目使用 C++ 实现矩阵的**满秩分解（Full-Rank Decomposition）**：
 
-对于 \(m \times n\) 的矩阵 \(A\)（秩为 \(r\)），寻找列满秩矩阵 \(L \in \mathbb{R}^{m \times r}\) 和行满秩矩阵 \(R \in \mathbb{R}^{r \times n}\)，使得：
+对于 $m \times n$ 的矩阵 $A$（秩为 $r$），寻找列满秩矩阵 $L \in \mathbb{R}^{m \times r}$ 和行满秩矩阵 $R \in \mathbb{R}^{r \times n}$，使得：
 
 $$
 A = LR
@@ -14,28 +14,28 @@ $$
 
 ## 数学原理
 
-设矩阵 \(A\) 为 \(m \times n\) 矩阵，秩为 \(r\)。存在可逆矩阵 \(P\) 使得：
+设矩阵 $A$ 为 $m \times n$ 矩阵，秩为 $r$。存在可逆矩阵 $P$ 使得：
 
 $$
-PA = \begin{pmatrix} R \\ 0 \end{pmatrix}
+PA = \begin{pmatrix} R \cr 0 \end{pmatrix}
 $$
 
-若 \(PA\) 为行最简形（RREF）：
+若 $PA$ 为行最简形（RREF）：
 
 $$
-PA = \begin{pmatrix} E_r & C \\ 0 & 0 \end{pmatrix}
+PA = \begin{pmatrix} E_r & C \cr 0 & 0 \end{pmatrix}
 $$
 
-则可将 \(A\) 分解为：
+则可将 $A$ 分解为：
 
 $$
-A = P^{-1} \begin{pmatrix} E_r \\ 0 \end{pmatrix} \begin{pmatrix} E_r & C \end{pmatrix} = LR
+A = P^{-1} \begin{pmatrix} E_r \cr 0 \end{pmatrix} \begin{pmatrix} E_r & C \end{pmatrix} = LR
 $$
 
 其中：
 
-- \(L\) 为列满秩矩阵（\(m \times r\)），取原矩阵中对应的列 / 前 \(r\) 列；
-- \(R\) 为行满秩矩阵（\(r \times n\)），取行最简形矩阵的前 \(r\) 行。
+- $L$ 为列满秩矩阵（$m \times r$），取原矩阵中对应的列 / 前 $r$ 列；
+- $R$ 为行满秩矩阵（$r \times n$），取行最简形矩阵的前 $r$ 行。
 
 ## 算法与代码结构
 
@@ -47,7 +47,7 @@ $$
 - 私有函数完成约分；
 - 公有函数支持有理数加法、乘法及四则运算；
 - 支持整数与分数格式输入（分数格式为 `a/b`）；
-- 当前考虑有理数范围在 \(10^9\) 以内。
+- 当前考虑有理数范围在 $10^9$ 以内。
 
 ### 2. `Linear_algebra`：矩阵与行变换类
 
@@ -55,19 +55,19 @@ $$
 
 私有行变换函数：
 
-- `swapRows()`：交换第 \(i\) 行和第 \(j\) 行；
-- `scaleRow()`：第 \(i\) 行乘以系数 \(k\)；
-- `addRowMul()`：第 \(i\) 行乘以 \(k\) 倍加到第 \(j\) 行。
+- `swapRows()`：交换第 $i$ 行和第 $j$ 行；
+- `scaleRow()`：第 $i$ 行乘以系数 $k$；
+- `addRowMul()`：第 $i$ 行乘以 $k$ 倍加到第 $j$ 行。
 
 公有成员函数：
 
 - `input_matrix()`：输入并存储矩阵，支持整数和分数 `a/b`；
-- `find_RREF()`：通过行变换求矩阵的行最简形 \(C\) 及秩 \(r\)：
-  1. 寻找当前列首个非零行并交换到第 \(i\) 行，若找不到则结束并记录秩 \(r\)；
-  2. 将第 \(i\) 行主元化为 1；
+- `find_RREF()`：通过行变换求矩阵的行最简形 $C$ 及秩 $r$：
+  1. 寻找当前列首个非零行并交换到第 $i$ 行，若找不到则结束并记录秩 $r$；
+  2. 将第 $i$ 行主元化为 1；
   3. 将该列其余元素化为 0；
-- `find_L()`：求列满秩矩阵 \(L\)；
-- `find_R()`：求行满秩矩阵 \(R\)。
+- `find_L()`：求列满秩矩阵 $L$；
+- `find_R()`：求行满秩矩阵 $R$。
 
 ### 3. 主函数
 
