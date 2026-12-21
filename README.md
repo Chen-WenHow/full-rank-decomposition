@@ -4,11 +4,11 @@
 
 本项目使用 C++ 实现矩阵的**满秩分解（Full-Rank Decomposition）**：
 
-对于 m * n 的矩阵 A（秩为 r），寻找列满秩矩阵 L (m * r) 和行满秩矩阵 R (r * n)，使得：
+对于 \(m \times n\) 的矩阵 \(A\)（秩为 \(r\)），寻找列满秩矩阵 \(L \in \mathbb{R}^{m \times r}\) 和行满秩矩阵 \(R \in \mathbb{R}^{r \times n}\)，使得：
 
-\[
+$$
 A = LR
-\]
+$$
 
 与使用浮点数进行高斯消元不同，本项目实现了基于**精确有理数运算**的矩阵行变换，支持整数与分数输入（如 `3/8`、`-1/4`），避免浮点误差。
 
@@ -16,25 +16,25 @@ A = LR
 
 设矩阵 \(A\) 为 \(m \times n\) 矩阵，秩为 \(r\)。存在可逆矩阵 \(P\) 使得：
 
-\[
+$$
 PA = \begin{pmatrix} R \\ 0 \end{pmatrix}
-\]
+$$
 
 若 \(PA\) 为行最简形（RREF）：
 
-\[
+$$
 PA = \begin{pmatrix} E_r & C \\ 0 & 0 \end{pmatrix}
-\]
+$$
 
 则可将 \(A\) 分解为：
 
-\[
+$$
 A = P^{-1} \begin{pmatrix} E_r \\ 0 \end{pmatrix} \begin{pmatrix} E_r & C \end{pmatrix} = LR
-\]
+$$
 
 其中：
 
-- \(L\) 为列满秩矩阵（\(m \times r\)），取原矩阵中对应的列/前 \(r\) 列；
+- \(L\) 为列满秩矩阵（\(m \times r\)），取原矩阵中对应的列 / 前 \(r\) 列；
 - \(R\) 为行满秩矩阵（\(r \times n\)），取行最简形矩阵的前 \(r\) 行。
 
 ## 算法与代码结构
@@ -72,11 +72,3 @@ A = P^{-1} \begin{pmatrix} E_r \\ 0 \end{pmatrix} \begin{pmatrix} E_r & C \end{p
 ### 3. 主函数
 
 调用封装类完成矩阵输入、满秩分解与结果输出；对零矩阵等特殊情况给出提示。
-
-## 编译与运行
-
-请确保已安装支持 C++11 及以上标准的编译器（如 `g++`）。在源码目录执行：
-
-```bash
-g++ -std=c++17 -O2 main.cpp -o full_rank_decomposition
-./full_rank_decomposition
